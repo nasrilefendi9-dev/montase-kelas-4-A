@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Seni Rupa Kelas 4: Montase & Tata Cara Kolase</title>
+  <style>
+    :root {
+      --bg: #fdf8ee;
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --secondary: #0d9488;
+      --accent: #eab308;
+      --ok: #15803d;
+      --err: #b91c1c;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ea580c, #f59e0b);
+      color: #ffffff;
+      padding: 20px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.45rem, 3.5vw, 2.1rem);
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.95;
+      font-size: 0.98rem;
+    }
+
+    nav.tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 0 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+      flex: 1 0 auto;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      min-height: 44px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    main {
+      margin-top: 14px;
+    }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fffdf9;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+    }
+
+    .step-card {
+      border-left: 5px solid var(--secondary);
+      background: #f0fdfa;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .step-num {
+      display: inline-block;
+      background: var(--secondary);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 8px;
+      padding: 2px 10px;
+      font-size: 0.85rem;
+      margin-right: 8px;
+    }
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .order-text {
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .move-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      min-height: 42px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-soft {
+      background: #e2e8f0;
+      color: var(--ink);
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 8px 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--secondary);
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.ok {
+      display: block;
+      background: #dcfce7;
+      color: var(--ok);
+      border: 1px solid #86efac;
+    }
+
+    .feedback.err {
+      display: block;
+      background: #fee2e2;
+      color: var(--err);
+      border: 1px solid #fca5a5;
+    }
+
+    .canvas-box {
+      border: 2px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 14px;
+      background: #f8fafc;
+      margin-top: 12px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .material-chip {
+      border: 2px solid var(--border);
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .material-chip.selected {
+      background: var(--accent);
+      border-color: #ca8a04;
+      color: #1e293b;
+    }
+
+    .collage-board {
+      min-height: 180px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .piece {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="badge">Seni Rupa Kelas 4 SD • Kurikulum Merdeka</div>
+      <h1>Montase & Tata Cara Membuat Kolase</h1>
+      <p>Media pembelajaran interaktif untuk HP dan laptop — pahami langkah kolase dan bedakan dengan montase.</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="tabs" aria-label="Menu pembelajaran">
+      <button class="tab-btn active" data-tab="materi">1. Montase vs Kolase</button>
+      <button class="tab-btn" data-tab="tatacara">2. Tata Cara Kolase</button>
+      <button class="tab-btn" data-tab="latihan">3. Susun Langkah</button>
+      <button class="tab-btn" data-tab="simulasi">4. Simulasi Bahan</button>
+      <button class="tab-btn" data-tab="kuis">5. Kuis Singkat</button>
+    </nav>
+
+    <main>
+      <section id="materi" class="panel active">
+        <h2>Mengenal Karya Seni Tempel: Montase dan Kolase</h2>
+        <p>Keduanya sama-sama menempelkan potongan bahan pada permukaan bidang gambar, tetapi bahannya memiliki ciri khas.</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Montase</h3>
+            <p>Menempelkan <strong>potongan gambar jadi</strong> (dari majalah, koran, atau brosur bekas) lalu digabungkan menjadi cerita baru.</p>
+            <p><strong>Contoh:</strong> Potongan rumah, pohon, dan awan dari majalah ditempel menjadi pemandangan desa.</p>
+          </div>
+          <div class="card">
+            <h3>Kolase</h3>
+            <p>Menempelkan <strong>berbagai bahan mentah/bertekstur</strong> (kertas lipat, daun kering, biji-bijian, kain perca, ranting kecil) membentuk gambar baru.</p>
+            <p><strong>Fokus CP Kelas 4:</strong> Memahami tata cara membuat kolase secara runtut, rapi, dan aman.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tatacara" class="panel">
+        <h2>Tata Cara Membuat Kolase (6 Langkah Utama)</h2>
+        <div class="step-card">
+          <span class="step-num">Langkah 1</span>
+          <strong>Siapkan Alat dan Bahan:</strong> Kertas gambar/karton, pensil, penghapus, lem kertas/lem kayu, gunting tumpul aman, serta bahan kolase (biji-bijian, kertas warna, daun kering).
+        </div>
+        <div class="step-card">
+          <span class="step-num">Langkah 2</span>
+          <strong>Buat Sketsa Rancangan:</strong> Gambar pola sederhana (misalnya ikan, bunga, atau rumah) dengan goresan pensil tipis agar mudah ditempeli.
+        </div>
+        <div class="step-card">
+          <span class="step-num">Langkah 3</span>
+          <strong>Pilihkan dan Siapkan Bahan:</strong> Kelompokkan bahan berdasarkan warna atau ukuran. Sobek atau gunting bahan sesuai kebutuhan bagian gambar.
+        </div>
+        <div class="step-card">
+          <span class="step-num">Langkah 4</span>
+          <strong>Uji Tata Letak (Komposisi):</strong> Susun bahan di atas sketsa sebelum diberi lem agar posisi pas dan tidak menumpuk berantakan.
+        </div>
+        <div class="step-card">
+          <span class="step-num">Langkah 5</span>
+          <strong>Tempelkan Secara Bertahap:</strong> Oleskan lem secukupnya pada bagian kecil sketsa, lalu tempelkan bahan dengan menekan lembut.
+        </div>
+        <div class="step-card">
+          <span class="step-num">Langkah 6</span>
+          <strong>Rapikan, Keringkan, dan Apresiasi:</strong> Bersihkan sisa lem, tunggu hingga kering, lalu ceritakan hasil kolasemu di depan kelas.
+        </div>
+      </section>
+
+      <section id="latihan" class="panel">
+        <h2>Latihan Urutan Tata Cara Kolase</h2>
+        <p>Gunakan tombol <strong>Naik</strong> dan <strong>Turun</strong> agar urutan langkah kolase tepat dari awal sampai akhir.</p>
+        <div id="order-list"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+          <button class="btn btn-primary" id="check-order-btn">Periksa Urutan</button>
+          <button class="btn btn-soft" id="reset-order-btn">Acak Ulang</button>
+        </div>
+        <div id="order-feedback" class="feedback"></div>
+      </section>
+
+      <section id="simulasi" class="panel">
+        <h2>Simulasi Rancangan Bahan Kolase</h2>
+        <p>Pilih bahan kolase yang sesuai lalu klik <strong>Tempel ke Papan</strong> untuk melihat contoh susunan bahan.</p>
+        <div class="chip-row" id="material-chips">
+          <button class="material-chip selected" data-item="Kertas Warna Sobek">Kertas Warna Sobek</button>
+          <button class="material-chip" data-item="Biji Kacang Hijau">Biji Kacang Hijau</button>
+          <button class="material-chip" data-item="Daun Kering">Daun Kering</button>
+          <button class="material-chip" data-item="Kain Perca">Kain Perca</button>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="add-piece-btn">Tempel ke Papan</button>
+          <button class="btn btn-soft" id="clear-board-btn">Bersihkan Papan</button>
+        </div>
+        <div class="canvas-box">
+          <strong>Papan Rancangan Kolase (Sketsa: Bunga Matahari)</strong>
+          <div class="collage-board" id="collage-board"></div>
+        </div>
+      </section>
+
+      <section id="kuis" class="panel">
+        <h2>Kuis Pemahaman Kelas 4</h2>
+        <p id="quiz-question"></p>
+        <div id="quiz-options"></div>
+        <div id="quiz-feedback" class="feedback"></div>
+        <button class="btn btn-soft" id="next-quiz-btn" style="margin-top:12px;">Soal Berikutnya</button>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach((b) => b.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const correctOrder = [
+      "Menyiapkan alat dan bahan (kertas, lem, gunting, biji/kertas warna)",
+      "Membuat sketsa gambar tipis di atas kertas",
+      "Menyiapkan dan menyesuaikan ukuran bahan tempel",
+      "Menempelkan bahan secara bertahap dan merapikan lem",
+      "Mengeringkan karya dan menceritakan hasil kolase"
+    ];
+
+    let currentOrder = [];
+    const orderListEl = document.getElementById("order-list");
+    const orderFeedbackEl = document.getElementById("order-feedback");
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      if (copy.every((val, idx) => val === arr[idx])) {
+        return shuffleArray(arr);
+      }
+      return copy;
+    }
+
+    function renderOrderList() {
+      orderListEl.innerHTML = "";
+      currentOrder.forEach((text, index) => {
+        const row = document.createElement("div");
+        row.className = "order-item";
+
+        const label = document.createElement("div");
+        label.className = "order-text";
+        label.textContent = `${index + 1}. ${text}`;
+
+        const btns = document.createElement("div");
+        btns.className = "move-btns";
+
+        const upBtn = document.createElement("button");
+        upBtn.className = "btn btn-soft";
+        upBtn.textContent = "Naik";
+        upBtn.disabled = index === 0;
+        upBtn.addEventListener("click", () => {
+          [currentOrder[index - 1], currentOrder[index]] = [currentOrder[index], currentOrder[index - 1]];
+          renderOrderList();
+        });
+
+        const downBtn = document.createElement("button");
+        downBtn.className = "btn btn-soft";
+        downBtn.textContent = "Turun";
+        downBtn.disabled = index === currentOrder.length - 1;
+        downBtn.addEventListener("click", () => {
+          [currentOrder[index + 1], currentOrder[index]] = [currentOrder[index], currentOrder[index + 1]];
+          renderOrderList();
+        });
+
+        btns.appendChild(upBtn);
+        btns.appendChild(downBtn);
+        row.appendChild(label);
+        row.appendChild(btns);
+        orderListEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("check-order-btn").addEventListener("click", () => {
+      const isRight = currentOrder.every((item, idx) => item === correctOrder[idx]);
+      orderFeedbackEl.className = isRight ? "feedback ok" : "feedback err";
+      orderFeedbackEl.textContent = isRight
+        ? "Hebat! Urutan tata cara membuat kolase kamu sudah tepat."
+        : "Belum pas. Coba periksa lagi urutan dari menyiapkan bahan hingga mengeringkan karya.";
+    });
+
+    document.getElementById("reset-order-btn").addEventListener("click", () => {
+      currentOrder = shuffleArray(correctOrder);
+      orderFeedbackEl.className = "feedback";
+      orderFeedbackEl.textContent = "";
+      renderOrderList();
+    });
+
+    currentOrder = shuffleArray(correctOrder);
+    renderOrderList();
+
+    let selectedMaterial = "Kertas Warna Sobek";
+    const chips = document.querySelectorAll(".material-chip");
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((c) => c.classList.remove("selected"));
+        chip.classList.add("selected");
+        selectedMaterial = chip.dataset.item;
+      });
+    });
+
+    const boardEl = document.getElementById("collage-board");
+    document.getElementById("add-piece-btn").addEventListener("click", () => {
+      const piece = document.createElement("div");
+      piece.className = "piece";
+      piece.textContent = selectedMaterial;
+      boardEl.appendChild(piece);
+    });
+
+    document.getElementById("clear-board-btn").addEventListener("click", () => {
+      boardEl.innerHTML = "";
+    });
+
+    const questions = [
+      {
+        q: "Apa langkah awal yang baik sebelum mulai menempelkan bahan kolase?",
+        options: [
+          "Menyiapkan alat dan bahan serta membuat sketsa tipis",
+          "Langsung menuangkan lem ke seluruh kertas tanpa pola",
+          "Menggunting kertas setelah lem mengering"
+        ],
+        answer: 0,
+        explain: "Sketsa tipis dan persiapan alat-bahan membantu tata letak kolase lebih terarah."
+      },
+      {
+        q: "Apa perbedaan utama montase dan kolase?",
+        options: [
+          "Montase memakai potongan gambar jadi, sedangkan kolase menonjolkan bahan bertekstur/biji/kertas/kain",
+          "Montase tidak boleh memakai lem, sedangkan kolase memakai cat air",
+          "Kolase hanya dibuat di laptop"
+        ],
+        answer: 0,
+        explain: "Montase menyusun potongan gambar siap pakai, sementara kolase memadukan berbagai bahan tempel."
+      },
+      {
+        q: "Mengapa lem sebaiknya dioleskan sedikit demi sedikit saat menempel kolase?",
+        options: [
+          "Agar bahan cepat menempel rapi dan kertas tidak mudah sobek atau berkerut",
+          "Agar lem cepat habis",
+          "Supaya warna biji-bijian hilang"
+        ],
+        answer: 0,
+        explain: "Mengoleskan lem bertahap menjaga kebersihan dan kekuatan tempelan."
+      }
+    ];
+
+    let qIdx = 0;
+    const qEl = document.getElementById("quiz-question");
+    const optsEl = document.getElementById("quiz-options");
+    const qFbEl = document.getElementById("quiz-feedback");
+
+    function loadQuestion() {
+      const item = questions[qIdx];
+      qEl.textContent = `${qIdx + 1}. ${item.q}`;
+      optsEl.innerHTML = "";
+      qFbEl.className = "feedback";
+      qFbEl.textContent = "";
+
+      item.options.forEach((optText, idx) => {
+        const b = document.createElement("button");
+        b.className = "quiz-option";
+        b.textContent = optText;
+        b.addEventListener("click", () => {
+          const ok = idx === item.answer;
+          qFbEl.className = ok ? "feedback ok" : "feedback err";
+          qFbEl.textContent = (ok ? "Benar! " : "Kurang tepat. ") + item.explain;
+        });
+        optsEl.appendChild(b);
+      });
+    }
+
+    document.getElementById("next-quiz-btn").addEventListener("click", () => {
+      qIdx = (qIdx + 1) % questions.length;
+      loadQuestion();
+    });
+
+    loadQuestion();
+  </script>
+</body>
+</html>
